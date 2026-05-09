@@ -1,0 +1,15 @@
+/* 
+  Global baseline styles
+
+  Purpose:
+  - Minimal reset only (box-sizing & remove body margin)
+  - Keeps layout predictable without overriding component styling in App.css
+  */
+  
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}

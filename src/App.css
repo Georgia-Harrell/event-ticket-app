@@ -1,0 +1,700 @@
+/*
+  Styling & UI system
+
+  Design approach:
+  - CSS variables in :root act like a theme (colors, borders, overlays)
+  - Shared reusable UI classes:
+    - .button & variants (.button-ghost, .button-danger)
+    - badges (LOW STOCK)
+    - modal overlay & dialog layout
+    - toast messages
+    - responsive-friendly layout defaults
+
+    Cool features:
+    - Accessible visual states:
+      - focus ring token (--focus-ring)
+      - disabled button styling
+    - Consistent look across Tickets / Cart / Inventory using shared components
+*/
+
+:root {
+  /* Surfaces */
+  --bg: rgb(255, 247, 237);
+  --surface: rgb(255, 255, 255);
+  --surface-muted: rgba(255, 255, 255, 0.65);
+
+  /* Borders */
+  --border: rgb(231, 220, 210);
+  --border-dark: rgb(203, 182, 170);
+
+  /* Text */
+  --text: rgb(26, 24, 28);
+  --text-muted: rgb(92, 84, 96);
+  --text-disabled: rgba(26, 24, 28, 0.55);
+
+  /* Interaction */
+  --hover-bg: rgba(255, 105, 180, 0.08);
+  --focus-ring: rgba(0, 183, 255, 0.25);
+
+  /* Primary (Tickets CTA) */
+  --primary-bg: rgba(255, 77, 157, 0.12);
+  --primary-border: rgba(255, 77, 157, 0.55);
+  --primary-hover: rgba(255, 77, 157, 0.18);
+  --primary-disabled-bg: rgba(255, 77, 157, 0.07);
+  --primary-disabled-border: rgba(255, 77, 157, 0.28);
+
+  /* Warning / Low stock */
+  --warning-bg: rgba(255, 195, 0, 0.22);
+  --warning-border: rgba(255, 195, 0, 0.65);
+
+  /* Inputs */
+  --input-disabled-bg: rgba(0, 0, 0, 0.03);
+
+  /* Cart */
+  --danger-bg: rgba(255, 59, 48, 0.12);
+  --danger-border: rgba(255, 59, 48, 0.40);
+  --danger-hover: rgba(255, 59, 48, 0.18);
+
+  --pill-bg: rgba(0, 180, 255, 0.10);
+  --pill-border: rgba(0, 180, 255, 0.18);
+
+  /* Modal */
+  --overlay: rgba(22, 12, 35, 0.45);
+}
+
+body {
+  background-color: var(--bg);
+}
+
+.app {
+  margin: 0 auto;
+  padding: 24px;
+  color: var(--text);
+  width: 80%;
+}
+
+.app-header h1 {
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+.pages {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.page {
+  padding: 10px 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.page:hover {
+  background-color: var(--hover-bg);
+}
+
+.page.is-active {
+  border-color: var(--border-dark);
+  font-weight: 600;
+}
+
+.app-main {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+/* TicketsPage */
+.tickets {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.tickets-seatingChart {
+  margin: 24px 0;
+  text-align: center;
+}
+
+.tickets-seatingImage {
+  max-width: 100%;
+  height: 300px;
+  border-radius: 6px;
+}
+
+.tickets-title,
+.tickets-subtitle,
+.tickets-empty {
+  text-align: center;
+}
+
+.tickets-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.tickets-subtitle {
+  margin: 8px 0 16px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.tickets-empty {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.tickets-booking {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.tickets-field {
+  display: grid;
+  gap: 6px;
+}
+
+.tickets-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.tickets-input {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+}
+
+.tickets-input:focus {
+  outline: none;
+  border-color: var(--border-dark);
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+.tickets-input:disabled {
+  background-color: var(--input-disabled-bg);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.tickets-details {
+  display: grid;
+  gap: 8px;
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.tickets-detailLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--text-muted);
+}
+
+.tickets-lowStock {
+  background-color: var(--warning-bg);
+  color: var(--text);
+  border: 1px solid var(--warning-border);
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 10px 12px;
+}
+
+.tickets-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Button (used across app) */
+.button {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--hover-bg);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+/* Tickets main CTA styling without changing markup */
+.tickets-actions .button {
+  background-color: var(--primary-bg);
+  border-color: var(--primary-border);
+}
+
+.tickets-actions .button:hover {
+  background-color: var(--primary-hover);
+}
+
+.tickets-actions .button:disabled {
+  background-color: var(--primary-disabled-bg);
+  border-color: var(--primary-disabled-border);
+}
+
+@media (min-width: 680px) {
+  .tickets-booking {
+    gap: 16px;
+  }
+
+  .tickets-details {
+    padding: 14px;
+  }
+}
+
+/* Modal-overlay */
+.modal-overlay {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  inset: 0;
+  background-color: var(--overlay);
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal {
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+  transform-origin: center;
+  animation: modalIn 140ms ease-out;
+}
+
+@keyframes modalIn {
+  from {
+    transform: translateY(6px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.modal-text {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.modal .button {
+  min-width: 140px;
+}
+
+/* CartPage */
+.cart {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cart-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.empty-state {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.cart-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.cart-totals {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cart-totals span {
+  background-color: var(--pill-bg);
+  color: var(--text-muted);
+  border: 1px solid var(--pill-border);
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+
+.cart-totals strong {
+  color: var(--text);
+}
+
+.cart-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cart-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.cart-itemTitle {
+  color: var(--text);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.cart-itemMeta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--text-muted);
+}
+
+.cart-itemMeta strong {
+  color: var(--text);
+}
+
+.cart-itemActions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.cart-quantity {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.cart-quantity .button {
+  border: none;
+  border-radius: 0;
+  padding: 10px 12px;
+}
+
+.cart-quantityValue {
+  min-width: 38px;
+  text-align: center;
+  color: var(--text);
+  font-weight: 600;
+  padding: 0 10px;
+}
+
+.cart-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.cart-message {
+  background-color: var(--surface-muted);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 10px 0 0;
+  padding: 10px 12px;
+}
+
+/* Button variants used by CartPage */
+.button-ghost {
+  background-color: transparent;
+}
+
+.button-ghost:hover {
+  background-color: var(--hover-bg);
+}
+
+.button-danger {
+  background-color: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.button-danger:hover {
+  background-color: var(--danger-hover);
+}
+
+/* Responsive: put total to the right on wider screens */
+@media (min-width: 680px) {
+  .cart-header,
+  .cart-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cart-itemActions {
+    justify-content: flex-end;
+  }
+}
+
+/* Previous orders */
+.orders {
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.orders-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.orders-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.orders-item {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.orders-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.orders-id {
+  font-weight: 700;
+}
+
+.orders-date {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.orders-meta {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  color: var(--text-muted);
+  margin-top: 30px;
+  justify-content: end;
+}
+
+.orders-lines {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  justify-content: start;
+}
+
+.orders-line {
+  display: grid;
+  grid-template-columns: 125px 75px 75px;  
+  gap: 50px;
+  color: var(--text);
+  max-width: 300px;
+}
+
+/* Purchase toast */
+.purchase-toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-dark);
+  border-radius: 14px;
+  padding: 16px 22px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  animation: toastFade 2s ease forwards;
+}
+
+/* Fade in, linger, fade out */
+@keyframes toastFade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -55%);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -45%);
+  }
+}
+
+.refund-button {
+  display: grid;
+  justify-self: end;
+  width: 75px;
+  height: 30px;
+  margin-top: 10px;
+
+  font-size: 10px;
+  
+}
+
+/* InventoryPage (Admin Dashboard) */
+.inventory {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.inventory-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.inventory-subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.inventory .tickets-form {
+  display: grid;
+  gap: 12px;
+  background-color: var(--primary-bg);
+  border: 1px solid var(--primary-border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.inventory .tickets-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* Inventory List */
+.inventory .tickets-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.inventory .tickets-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.inventory .tickets-itemTop {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;  
+}
+
+.inventory .tickets-section {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.inventory .tickets-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--text-muted);
+}
+
+.inventory .tickets-itemActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Low Stock badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge-low {
+  background-color: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+}
+
+/* Responsive */
+@media (min-width: 680px) {
+  .inventory .tickets-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .inventory .tickets-itemInfo {
+    flex: 1;
+  }
+}
